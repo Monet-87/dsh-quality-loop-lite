@@ -1,51 +1,77 @@
-# 硅基工作助手 · 交付检查 Lite
+# Quality Loop Lite · 硅基工作助手
 
-![本地字段检查示例](preview.png)
+**把 Agent 的交付要求写成可执行的验收规则。**
 
-**发出去之前，先查一遍。** 一段活动文案多了 12 个字，一份接口返回漏了 next 字段，或一组清单少了两条，都会让一份看似完整的交付被退回。
+一个模型生成订单，另一个系统据此对账。即使双方都能解析相同的 JSON，错误的金额也可能顺利进入下一步。Quality Loop Lite 在两者之间提供一个本地校验器，让工作流知道**哪条约束失败了，下一步该检查什么**。
 
-Quality Loop Lite 为 DeepSeek Harness 主会话提供本地检查工具。把明确的交付要求变成可以逐项复核的规则，再把不符合要求的地方交给模型修改。
+![验收示例。结构与条数通过，金额超出指定容差。](preview.png)
 
-## 试试这三句话
+[安装索引](https://raw.githubusercontent.com/Monet-87/dsh-quality-loop-lite/main/index.json) · [下载 v0.7.0](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0) · [反馈问题](https://github.com/Monet-87/dsh-quality-loop-lite/issues)
 
-- 写一份三行的发货通知，每行一句，总共不超过 60 个字符。发给我之前，请用 quality_loop_lite_check 核对。
-- 只返回 JSON 对象，必须且只能包含 title、summary 和 next。输出前检查有没有缺少或多余的字段。
-- 核对这份 JSON 的 items 数组是否正好有 5 项，确认 total 与 99.90 相差不超过 0.01。列出不满足的条件。
+## 一条失败记录，三种处理路径
 
-## 能检查什么
+假设对账系统给出的基准金额为 980.00，允许偏差 0.01。模型返回两笔订单，合计 980.50。字段和条数正确，第三条规则会指出数值偏差超限。
 
-| 规则 | 常见场景 |
-| --- | --- |
-| 字符数和行数 | 文案限长、提交表单、固定行数 |
-| 必备词和禁止词 | 漏写活动时间、出现禁用词 |
-| JSON 顶层必需键与精确键 | 接口返回、自动化流程 |
-| 指定路径的数组长度和数值容差 | 明细条数、比对已知结果 |
+~~~js
+import { checkQuality } from './verify.js'
 
-## 安装和验证
+const rules = [
+  { type: 'json', exactKeys: ['orders', 'total'] },
+  { type: 'list_length', path: ['orders'], equals: 2 },
+  { type: 'number_tolerance', path: ['total'], expected: 980, tolerance: 0.01 }
+]
 
-在 DSH 插件页启用自定义插件索引，添加本仓库提供的索引地址，选择「硅基工作助手 · 交付检查 Lite」并核对来源后安装。兼容范围见 package.json。可使用 Node.js 22 在源码目录运行 npm test。
+const draft = { orders: [{ id: 'A' }, { id: 'B' }], total: 980.50 }
+const report = checkQuality({ text: JSON.stringify(draft), rules })
+console.log(report.results.filter(item => !item.pass))
+~~~
 
-**复制这个索引地址**
+~~~json
+[{"index":3,"type":"number_tolerance","pass":false,"reason":"out_of_tolerance"}]
+~~~
+
+这条记录足够让调用方选择处理路径。缺字段时请模型补全，金额超差时回查基准，规则自身无效时交给维护者修正。调用方可以按业务风险决定哪些分支允许自动重试。
+
+## 为什么采用确定性校验
+
+- **模型可以换，验收规则可以复用。** 对同一份文本和同一组规则，校验器给出一致的判定。可以把失败样本保留下来，在切换模型或修改提示词后回放。
+- **规则与错误一一对应。** 返回规则序号、类型和原因码，区分通过、约束未满足和输入无效。只要业务方声明了规则，调用方就能据此安排后续处理。
+- **校验过程不再调用模型。** 本地 JavaScript 模块无第三方运行时依赖，不读取项目文件，不联网，不保存候选正文。宿主的模型请求仍按其自身配置处理和计费。
+
+| 校验对象 | 可执行规则 | 典型用途 |
+|---|---|---|
+| JSON 对象 | 必需键、精确键集合 | 发现接口字段遗漏或漂移 |
+| 数组与数值 | 按路径检查条数、绝对容差 | 复核批量提取结果和外部基准 |
+| 文本 | Unicode 码点数、行数、包含与排除 | 验收受长度和措辞约束的输出 |
+
+## 同一套校验器，也能检验品牌文案
+
+当一个品牌同时运营多个渠道，换模型、改提示词、换写手，都可能让同一条规范在不同批次里失效。把明确的发布条件写成可复用的规则，每一版文案都可以接受同一套检查。
+
+> 活动标题最多 20 个字符，必须含「限时」，不能出现「永久」。请核对“旗舰会员限时开放，永久享受专属权益。”
+
+初稿共 18 个字符，长度和必备词均通过。第三条规则返回 forbidden_present，命中「永久」。将标题改为“旗舰会员限时开放，解锁专属权益。”后，三项检查全部通过。
+
+规则检查只判断已声明的文字条件，不承担广告合规审查。
+
+## 在 DeepSeek Harness 中接入
+
+在插件页启用「自定义插件索引」，把下列地址加入「发现」，核对来源后选择「硅基工作助手 · 交付检查 Lite」。
 
 ~~~text
 https://raw.githubusercontent.com/Monet-87/dsh-quality-loop-lite/main/index.json
 ~~~
 
-[下载 v0.7.0 安装包](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0) · [反馈问题](https://github.com/Monet-87/dsh-quality-loop-lite/issues)
+在 DeepSeek 主会话中可以直接提出验收要求。
 
-也可以在源码目录直接调用独立检查器。以下输入会指出缺少 next 字段。
+> 请用 quality_loop_lite_check 校验订单 JSON。顶层只允许 orders 和 total，订单恰好两笔，总额与对账基准 980.00 的偏差最多 0.01。若超差，保留原值，列出失败规则。
 
-~~~js
-import { checkQuality } from './verify.js'
-const result = checkQuality({
-  text: '{"title":"周报"}',
-  rules: [{type:'json', requiredKeys:['title','next']}]
-})
-console.log(result)
-~~~
+插件会在识别到明确约束时提示模型使用工具。是否调用由当前会话决定。需要固定执行的自动化流程可以像上例一样直接调用 checkQuality，在源码目录用 Node.js 22 运行 npm test 验证。
 
-## 使用边界
+## 验证边界
 
-检查工具只处理传入的文本和规则，无联网、文件读取或历史记忆功能。模型是否调用工具取决于当前任务和会话路由。插件默认面向 DeepSeek 主会话，可将 mode 设为 off 关闭。宿主仍按自身设置处理会话，模型用量由宿主计费。
+调用方提供规则和基准值。数值通过只表示与给定基准相符。Lite 不核验基准数据的来源，也不做完整 JSON Schema 或自由文本事实审查。插件面向 DeepSeek 主会话，可将 mode 设为 off 关闭。本项目为独立开发的第三方插件。
 
-通过表示已检查的规则符合要求。数据来源是否可靠、任意事实是否正确、Excel 中的计算口径是否一致，均需要另外验证。本项目为第三方插件。
+---
+
+**Quality Loop Lite** brings deterministic checks to DeepSeek Harness. Define explicit constraints once, replay them across model versions and use structured failure codes to decide when to revise, retry or request a review.

@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "type": "module",
   "author": "硅基工作助手",
-  "description": "Check text length, line counts, keywords, JSON fields and numeric tolerances before delivery. Local validation returns the rules that failed.",
+  "description": "Deterministic output validation for DeepSeek Harness. Check JSON keys, array lengths, numeric tolerances and text constraints locally. Route failures by rule ID and reason code.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
