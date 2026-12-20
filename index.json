@@ -16,8 +16,8 @@
         "en": "Quality Loop Lite"
       },
       "description": {
-        "zh": "DeepSeek Harness 精简版插件。在本地检查 JSON 字段、数组长度、数值偏差和文本要求，返回未通过的规则编号及原因。",
-        "en": "Check JSON keys, array lengths, numeric tolerances and text constraints locally in DeepSeek Harness. Each failed check includes a rule number and a reason code."
+        "zh": "DeepSeek Harness 的本地输出校验插件。用 7 种规则检查 JSON、数值和文本，按规则编号定位失败原因。校验过程不调用模型。",
+        "en": "Validate model output locally in DeepSeek Harness. Seven rules check JSON, numbers and text. Get the failed rule and reason code without another model call."
       },
       "icon": "icon.svg",
       "author": "硅基工作助手",

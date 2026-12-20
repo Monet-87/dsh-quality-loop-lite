@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Quality Loop Lite",
-    "description": "Check JSON keys, array lengths, numeric tolerances and text constraints locally in DeepSeek Harness. Each failed check includes a rule number and a reason code."
+    "description": "Validate model output locally in DeepSeek Harness. Seven rules check JSON, numbers and text. Get the failed rule and reason code without another model call."
   }
 }

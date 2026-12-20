@@ -1,79 +1,107 @@
 # 验收助手
 
-**DeepSeek Harness · Lite**　[安装](#安装) · [下载 v0.7.0](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0) · [反馈问题](https://github.com/Monet-87/dsh-quality-loop-lite/issues)
+**简体中文** · [English](README.en.md)　｜　[安装插件](#安装插件) · [离线试用](#离线试用) · [规则参考](docs/rules.md) · [发行版](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0)
 
-验收助手是 DeepSeek Harness 的本地校验插件。你提供一段文本或 JSON 和一组规则，插件逐条检查，返回规则编号和失败原因。
+在 DeepSeek Harness 或 Node.js 中，用同一组规则校验模型输出。验收助手在本地检查 JSON 结构、数值偏差和文本约束，返回**失败的规则编号和原因码**。
 
-对账单合计 980.00 元，模型提取了两笔订单，合计写成 980.50 元。字段齐全，订单数也对。按 0.01 元的容差检查，第三条规则会返回 `out_of_tolerance`，指出总额超差。
+![验收助手 · DeepSeek Harness Lite。两笔订单比基准多 50 分，超出 1 分容差。](preview.png)
 
-![订单字段和条数通过，金额超过指定容差](preview.png)
+**图 1　订单对账示意**　样本中两笔订单应收 980.00 元，待验收的合计为 980.50 元。字段和笔数都正确，第 3 条规则返回 `out_of_tolerance`。金额比基准多了 50 分，允许的偏差只有 1 分。
 
-## 安装
+## 复现这笔差额
 
-在 DeepSeek Harness 的插件页启用自定义插件索引，在「发现」中添加以下地址。
+把下面的代码保存为仓库根目录下的 `example.mjs`，运行 `node example.mjs`。金额用整数分表示，避免小数舍入影响边界判断。
 
-~~~text
-https://raw.githubusercontent.com/Monet-87/dsh-quality-loop-lite/main/index.json
-~~~
-
-选择「验收助手」，核对包名 `dsh-quality-loop-lite`。已安装的 v0.7.0 可能仍显示旧名「硅基工作助手 · 交付检查 Lite」。
-
-在 DeepSeek 主会话里可以直接试一笔对账。
-
-> 请用 quality_loop_lite_check 检查 {"orders":[{"id":"A"},{"id":"B"}],"total":980.50}。顶层只允许 orders 和 total，必须有两笔订单。总额以 980.00 为准，允许偏差 0.01。请保留原值，列出没通过的规则。
-
-插件在 DeepSeek 主会话中提供工具。识别到明确约束时，它会提示模型检查。是否调用工具由模型决定。要保证每次都检查，可以从自己的程序直接调用下面的函数。
-
-## 在 Node.js 中复现
-
-将示例保存为仓库根目录下的 `example.mjs`，用 Node.js 22 运行 `node example.mjs`。校验器没有第三方运行时依赖。
-
-~~~js
+```js
 import { checkQuality } from './verify.js'
 
-const rules = [
-  { type: 'json', exactKeys: ['orders', 'total'] },
-  { type: 'list_length', path: ['orders'], equals: 2 },
-  { type: 'number_tolerance', path: ['total'], expected: 980, tolerance: 0.01 }
-]
+const report = checkQuality({
+  text: '{"orders":["A","B"],"totalCents":98050}',
+  rules: [
+    { type: 'json', exactKeys: ['orders', 'totalCents'] },
+    { type: 'list_length', path: ['orders'], equals: 2 },
+    { type: 'number_tolerance', path: ['totalCents'], expected: 98000, tolerance: 1 }
+  ]
+})
+console.log(report.status, report.results[2].reason) // fail out_of_tolerance
+```
 
-const draft = { orders: [{ id: 'A' }, { id: 'B' }], total: 980.50 }
-const report = checkQuality({ text: JSON.stringify(draft), rules })
-console.log(JSON.stringify(report.results.filter(item => !item.pass)))
-~~~
+保持字段和订单数不变，只改 `totalCents`。[绘图脚本](examples/tolerance.mjs)用这三条规则检查了五个相邻的金额。
 
-运行后只打印失败的第三条规则。
+![第 3 条规则在 97998 和 98002 分失败，在 97999、98000 和 98001 分通过。](docs/tolerance.svg)
 
-~~~json
-[{"index":3,"type":"number_tolerance","pass":false,"reason":"out_of_tolerance"}]
-~~~
+**图 2　金额容差的边界**　上排是合计金额，下排是相对 98,000 分的偏差，单位均为分。97,999 和 98,001 恰好落在允许范围内。偏差达到 2 分时，检查失败。
 
-本例只核对 `total` 与给定基准的差值。如果要从明细重新计算合计，需要调用方另行汇总。
+## 离线试用
 
-## 支持的规则
+需要 Node.js 22。无需安装依赖、启动服务或配置 API 密钥。
 
-| 规则 | 检查内容 |
-| --- | --- |
-| `json` | JSON 能否解析，以及顶层字段是否满足要求 |
-| `list_length` | 指定路径的数组长度 |
-| `number_tolerance` | 指定路径的数值与基准值之间的绝对偏差 |
-| `char_count` | 字符数，按 Unicode 码点计算 |
-| `line_count` | 行数 |
-| `contains` | 必须出现的字面片段 |
-| `not_contains` | 禁止出现的字面片段 |
+```sh
+git clone https://github.com/Monet-87/dsh-quality-loop-lite.git
+cd dsh-quality-loop-lite
+node examples/playground.mjs
+```
 
-报告的 `status` 有三种取值。
+在浏览器中打开终端打印的 `file://` 地址。试着改一项输入、调小容差，或打开「遇到第一条失败即停止」。页面由当前仓库的 [verify.js](verify.js) 生成，在临时目录中独立运行。切换示例会重置编辑内容。
 
-- `pass` 表示所有指定规则通过。
-- `fail` 表示至少有一项未通过，详见 `results`。
-- `invalid` 表示输入或规则无效，先检查 `errors`。
+| 试用场景 | 可以动手改什么 | 观察结果 |
+| --- | --- | --- |
+| 订单对账 | 把总额改为 98001 分 | 与基准相差 1 分，恰好通过 |
+| 支付回调 | 将消息数从数字 0 改为字符串 `"1"` | 金额不变，消息数错误从超差变成类型不符 |
+| 发布文案 | 在对照标题末尾加一个换行 | 标题多出一行，触发行数检查 |
 
-## 数据与适用范围
+<details>
+<summary>只用命令行 · 查看三组样本的回放结果</summary>
 
-校验器不联网、不保存输入正文，也不会额外请求模型。宿主如何处理会话取决于你的配置。规则只覆盖明确声明的条件，无法判断事实真伪、核实基准来源或替代完整的 JSON Schema 校验。
+```sh
+node examples/replay.mjs
+```
 
-在插件配置中将 `mode` 设为 `off` 可关闭插件。开发时在仓库根目录运行 `npm test`。本项目为独立开发的第三方插件。
+```text
+订单对账  初稿  fail  2/3  #3 out_of_tolerance
+订单对账  对照  pass  3/3
+回调验收  初稿  fail  3/4  #4 out_of_tolerance
+回调验收  对照  pass  4/4
+发布文案  初稿  fail  3/4  #4 forbidden_present
+发布文案  对照  pass  4/4
+```
+
+初稿和对照样本都来自 [cases.mjs](examples/cases.mjs)。这组回放演示规则如何工作，不用于估计模型准确率。
+
+</details>
+
+## 安装插件
+
+在 DeepSeek Harness 插件页启用「自定义插件索引」，在「发现」中添加下面的地址。
+
+```text
+https://raw.githubusercontent.com/Monet-87/dsh-quality-loop-lite/main/index.json
+```
+
+选择「验收助手」，核对包名 `dsh-quality-loop-lite`。v0.7.0 的已发布安装包可能仍显示旧名「硅基工作助手 · 交付检查 Lite」。
+
+在 DeepSeek 主会话中试试这条指令。
+
+> 用 quality_loop_lite_check 检查 {"orders":["A","B"],"totalCents":98050}。只允许 orders 和 totalCents 两个顶层字段，订单数应为 2，总额以 98000 分为准，最多相差 1 分。保留原值，列出失败规则。
+
+识别到明确的约束时，插件会提示模型使用检查工具。实际调用由模型决定。需要每次都检查的流程，可直接调用 `checkQuality`。在插件配置中设 `mode: off` 可停用插件。
+
+## 如何处理结果
+
+| 状态 | 含义 | 下一步 |
+| --- | --- | --- |
+| `pass` | 所列规则全部满足 | 继续流程，保留基准和来源 |
+| `fail` | 候选内容未通过 | 按 `results[].index` 定位规则，读取 `reason` |
+| `invalid` | 输入或规则配置有误，未执行检查 | 先修复 `errors` 指出的问题 |
+
+七种规则覆盖顶层 JSON 字段、数组长度、数值容差、字符数、行数、必含和禁用片段。[查看全部参数、限制和原因码 →](docs/rules.md)
+
+## 检查范围
+
+校验器不联网、不保存正文，也不会额外调用模型。宿主如何处理会话取决于你的配置。
+
+金额基准由调用方提供。Lite 不从账本重新汇总金额，也无法从一份 JSON 回执证明仓库只发了一次货。文本匹配按字面执行，不判断事实真伪。
 
 ---
 
-**Quality Loop Lite** · Check JSON keys, array lengths, numeric tolerances and text constraints locally in DeepSeek Harness. Each failed check includes a rule number and a reason code. Run `npm test` with Node.js 22 to run the validation tests.
+独立开发的 DeepSeek Harness 插件　·　[开发与测试](CONTRIBUTING.md)　·　[报告问题](https://github.com/Monet-87/dsh-quality-loop-lite/issues)

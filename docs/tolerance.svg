@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="254" viewBox="0 0 1000 254" role="img" aria-labelledby="title desc">
+  <title id="title">totalCents · number_tolerance</title>
+  <desc id="desc">97998 fail, 97999 pass, 98000 pass, 98001 pass, 98002 fail</desc>
+  <rect width="1000" height="254" rx="18" fill="#0c192b"/>
+  <g font-family="Consolas, monospace" text-anchor="middle">
+    <text x="38" y="40" text-anchor="start" font-size="20" fill="#a5caff">#03  number_tolerance</text>
+    <text x="962" y="40" text-anchor="end" font-size="20" fill="#edf4ff">totalCents = 98000 ± 1</text>
+    <path stroke="#304561" d="M38 60H962"/>
+    <path stroke="#5c7390" stroke-width="3" d="M56 145H944"/>
+    <path stroke="#64ebc5" stroke-width="5" d="M305 145h390"/>
+  <g transform="translate(110 145)" fill="#ffb97e">
+    <text y="-42" font-size="25" fill="#edf4ff">97998</text>
+    <g stroke="#101e30" stroke-width="3.5" stroke-linecap="round"><rect x="-17" y="-17" width="34" height="34" rx="5"/><path d="M-6-6L6 6M-6 6L6-6"/></g>
+    <text y="51" font-size="20" font-weight="bold">FAIL</text>
+    <text y="81" font-size="17" fill="#aec3db">-2</text>
+  </g>
+  <g transform="translate(305 145)" fill="#64ebc5">
+    <text y="-42" font-size="25" fill="#edf4ff">97999</text>
+    <g stroke="#101e30" stroke-width="3.5" stroke-linecap="round"><circle r="18"/><path d="M-8 0l6 6 11-12"/></g>
+    <text y="51" font-size="20" font-weight="bold">PASS</text>
+    <text y="81" font-size="17" fill="#aec3db">-1</text>
+  </g>
+  <g transform="translate(500 145)" fill="#64ebc5">
+    <text y="-42" font-size="25" fill="#edf4ff">98000</text>
+    <g stroke="#101e30" stroke-width="3.5" stroke-linecap="round"><circle r="18"/><path d="M-8 0l6 6 11-12"/></g>
+    <text y="51" font-size="20" font-weight="bold">PASS</text>
+    <text y="81" font-size="17" fill="#aec3db">0</text>
+  </g>
+  <g transform="translate(695 145)" fill="#64ebc5">
+    <text y="-42" font-size="25" fill="#edf4ff">98001</text>
+    <g stroke="#101e30" stroke-width="3.5" stroke-linecap="round"><circle r="18"/><path d="M-8 0l6 6 11-12"/></g>
+    <text y="51" font-size="20" font-weight="bold">PASS</text>
+    <text y="81" font-size="17" fill="#aec3db">+1</text>
+  </g>
+  <g transform="translate(890 145)" fill="#ffb97e">
+    <text y="-42" font-size="25" fill="#edf4ff">98002</text>
+    <g stroke="#101e30" stroke-width="3.5" stroke-linecap="round"><rect x="-17" y="-17" width="34" height="34" rx="5"/><path d="M-6-6L6 6M-6 6L6-6"/></g>
+    <text y="51" font-size="20" font-weight="bold">FAIL</text>
+    <text y="81" font-size="17" fill="#aec3db">+2</text>
+  </g>
+  </g>
+</svg>

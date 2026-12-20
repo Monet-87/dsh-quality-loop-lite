@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>验收助手 / 本地试验台</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f1f4f7;--ink:#122338;--accent:#1554c4;--muted:#50647a;--line:#d9e0e9;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1200px;padding:22px 4vw 44px}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #c9d3df;padding-bottom:16px}
+header b{font-size:21px}header span,small{color:var(--muted);font:13px var(--mono);letter-spacing:1px}
+em{background:#d9efe7;color:#12634d;padding:5px 10px;border-radius:4px;font:600 13px system-ui}
+nav{margin-top:26px;gap:6px}
+button{cursor:pointer;border:1px solid #c8d2df;font:inherit;font-size:14px;color:var(--ink);background:white;padding:7px 14px;border-radius:7px}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{background:#142941;color:white;border-color:#142941}
+:focus-visible{outline:3px solid #6497fb;outline-offset:2px}
+#task{font-size:16px;margin:16px 0 20px}
+.layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;align-items:start}
+article,aside{background:white;border:1px solid var(--line);padding:21px;border-radius:14px;min-width:0}
+.row{justify-content:space-between}.row label{font-weight:650}
+textarea,pre{font:14px/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;border:none;width:100%;padding:14px;border-radius:7px;background:#f4f7fa;color:#122a46;tab-size:2}
+textarea{resize:vertical;min-height:110px;margin:9px 0 14px;border:1px solid #e0e6ee}
+#text{height:169px}#rules{height:177px;margin-bottom:8px}#reset{color:var(--accent)}
+#verdict{margin:12px 0 17px;font-size:25px;font-weight:720}
+#checks div{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:13px 0;border-top:1px solid var(--line);font:15px/1.5 var(--mono)}
+#checks span{grid-column:1/-1;font-size:14px;overflow-wrap:anywhere}
+.good{color:#047256}.bad{color:#b13918}
+details{margin-top:16px}summary{cursor:pointer;color:var(--accent)}pre{max-height:390px;overflow:auto}
+footer,aside p{color:var(--muted);font-size:14px;margin:18px 0 0}
+@media(max-width:820px){.layout{grid-template-columns:1fr}article,aside{padding:15px}button{padding:7px 11px}header span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><b>验收助手</b><span>QUALITY LOOP / LITE</span></div><em>离线运行</em></header>
+<nav id="tabs" aria-label="切换示例"></nav>
+<p id="task"></p>
+<div class="layout">
+<article>
+<div class="row"><label for="text">待验收内容</label><div><button id="draft">初稿</button> <button id="fixed">对照样本</button></div></div>
+<textarea id="text" spellcheck="false"></textarea>
+<div class="row"><label for="rules">规则数组</label><button id="reset">重置规则</button></div>
+<textarea id="rules" spellcheck="false"></textarea>
+<label><input id="stop" type="checkbox"> 遇到第一条失败即停止</label>
+</article>
+<aside>
+<small>CHECK REPORT</small>
+<div id="verdict" role="status"></div>
+<div id="checks"></div>
+<details><summary>查看完整 JSON 报告</summary><pre id="report"></pre></details>
+<p>修改内容或规则后立即复核。对照样本预先写好，校验器不会改写输入。</p>
+</aside>
+</div>
+<footer>本页直接运行仓库中的 verify.js。输入在当前页面内处理，切换示例会重置编辑内容。通过仅表示满足所列规则。</footer>
+</main>
+<script type="module">
+/*VERIFIER*/
+
+const samples = /*SAMPLES*/
+const byId = id => document.getElementById(id)
+const buttons = []
+let selected = 0
+function runChecks() {
+  const verdict = byId('verdict')
+  const rows = byId('checks')
+  rows.replaceChildren()
+  const output = byId('report')
+  let rules
+  try {
+    rules = JSON.parse(byId('rules').value)
+  } catch {
+    verdict.className = 'bad'
+    verdict.textContent = '规则 JSON 解析失败'
+    output.textContent = '请检查引号、逗号和括号。校验器尚未运行。'
+    return
+  }
+  const r = checkQuality({ text: byId('text').value, rules, stopOnFirstFailure: byId('stop').checked })
+  output.textContent = JSON.stringify(r, null, 2)
+  verdict.className = r.ok ? 'good' : 'bad'
+  verdict.textContent = r.status === 'invalid' ? '输入无效 · 未执行检查'
+    : r.passed + ' / ' + r.total + ' 通过' + (r.checked < r.total ? ' · 另有 ' + (r.total - r.checked) + ' 项未检查' : '')
+  for (const item of [...r.results, ...r.errors]) {
+    const row = document.createElement('div')
+    const name = document.createElement('b')
+    const state = document.createElement('b')
+    name.textContent = item.type ? '#' + item.index + '  ' + item.type : '规则配置'
+    state.className = item.pass ? 'good' : 'bad'
+    state.textContent = item.pass ? 'PASS' : (item.type ? 'FAIL' : 'INVALID')
+    row.append(name, state)
+    if (!item.pass) {
+      const reason = document.createElement('span')
+      reason.className = 'bad'
+      reason.textContent = item.reason || item.code || JSON.stringify(item)
+      row.append(reason)
+    }
+    rows.append(row)
+  }
+}
+function resetRules() {
+  byId('rules').value = '[\n  ' + samples[selected].rules.map(rule => JSON.stringify(rule)).join(',\n  ') + '\n]'
+  runChecks()
+}
+function loadSample(i) {
+  selected = i
+  buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)))
+  byId('task').textContent = samples[i].task
+  byId('text').value = samples[i].text
+  byId('stop').checked = false
+  resetRules()
+}
+samples.forEach((sample, i) => {
+  const b = document.createElement('button')
+  b.textContent = sample.name
+  b.onclick = () => loadSample(i)
+  buttons.push(b)
+  byId('tabs').append(b)
+})
+byId('reset').onclick = resetRules
+for (const [id, field] of [['draft','text'], ['fixed','corrected']]) {
+  byId(id).onclick = () => { byId('text').value = samples[selected][field]; runChecks() }
+}
+for (const id of ['rules','text','stop']) byId(id).oninput = runChecks
+loadSample(0)
+</script>
+</body></html>
