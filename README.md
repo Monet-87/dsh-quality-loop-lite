@@ -1,5 +1,7 @@
 # 硅基工作助手 · 交付检查 Lite
 
+![本地字段检查示例](preview.png)
+
 **发出去之前，先查一遍。** 一段活动文案多了 12 个字，一份接口返回漏了 next 字段，或一组清单少了两条，都会让一份看似完整的交付被退回。
 
 Quality Loop Lite 为 DeepSeek Harness 主会话提供本地检查工具。把明确的交付要求变成可以逐项复核的规则，再把不符合要求的地方交给模型修改。
@@ -22,6 +24,14 @@ Quality Loop Lite 为 DeepSeek Harness 主会话提供本地检查工具。把�
 ## 安装和验证
 
 在 DSH 插件页启用自定义插件索引，添加本仓库提供的索引地址，选择「硅基工作助手 · 交付检查 Lite」并核对来源后安装。兼容范围见 package.json。可使用 Node.js 22 在源码目录运行 npm test。
+
+**复制这个索引地址**
+
+~~~text
+https://raw.githubusercontent.com/Monet-87/dsh-quality-loop-lite/main/index.json
+~~~
+
+[下载 v0.7.0 安装包](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0) · [反馈问题](https://github.com/Monet-87/dsh-quality-loop-lite/issues)
 
 也可以在源码目录直接调用独立检查器。以下输入会指出缺少 next 字段。
 

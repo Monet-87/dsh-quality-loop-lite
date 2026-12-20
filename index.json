@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Quality Loop",
+    "zh": "硅基工作助手"
+  },
+  "description": {
+    "en": "Local delivery checks for DSH",
+    "zh": "用于 DSH 的本地交付检查工具"
+  },
+  "plugins": [
+    {
+      "name": "dsh-quality-loop-lite",
+      "title": {
+        "zh": "硅基工作助手 · 交付检查 Lite",
+        "en": "Quality Loop Lite"
+      },
+      "description": {
+        "zh": "提交文案和 JSON 前，检查字数、行数、漏写的关键词、字段和数值偏差。检查工具在本机运行，返回未通过的规则。",
+        "en": "Check text length, line counts, keywords, JSON fields and numeric tolerances before delivery. Local validation returns the rules that failed."
+      },
+      "icon": "icon.svg",
+      "author": "硅基工作助手",
+      "homepage": "https://github.com/Monet-87/dsh-quality-loop-lite",
+      "repository": {
+        "url": "https://github.com/Monet-87/dsh-quality-loop-lite"
+      },
+      "versions": [
+        {
+          "version": "0.7.0",
+          "publishTimestamp": 1797791064,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Monet-87/dsh-quality-loop-lite",
+            "commit": "796eaf33ba7644c7372eb36a1808080baa015c9c"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}
