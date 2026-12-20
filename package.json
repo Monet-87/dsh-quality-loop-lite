@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "type": "module",
   "author": "硅基工作助手",
-  "description": "Deterministic output validation for DeepSeek Harness. Check JSON keys, array lengths, numeric tolerances and text constraints locally. Route failures by rule ID and reason code.",
+  "description": "Check JSON keys, array lengths, numeric tolerances and text constraints locally in DeepSeek Harness. Each failed check includes a rule number and a reason code.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",

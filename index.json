@@ -2,22 +2,22 @@
   "format": 1,
   "title": {
     "en": "Quality Loop",
-    "zh": "硅基工作助手"
+    "zh": "验收助手"
   },
   "description": {
-    "zh": "面向 Agent 工作流的交付验证工具",
-    "en": "Output verification for agent workflows"
+    "zh": "DeepSeek Harness 本地验收插件索引",
+    "en": "Local output checks for DeepSeek Harness"
   },
   "plugins": [
     {
       "name": "dsh-quality-loop-lite",
       "title": {
-        "zh": "硅基工作助手 · 交付检查 Lite",
+        "zh": "验收助手",
         "en": "Quality Loop Lite"
       },
       "description": {
-        "zh": "把 Agent 的交付要求写成可执行的验收规则。在本地校验 JSON 字段、数组长度、数值容差与文本约束，按规则编号返回失败原因，供模型修订或工作流分支处理。",
-        "en": "Deterministic output validation for DeepSeek Harness. Check JSON keys, array lengths, numeric tolerances and text constraints locally. Route failures by rule ID and reason code."
+        "zh": "DeepSeek Harness 精简版插件。在本地检查 JSON 字段、数组长度、数值偏差和文本要求，返回未通过的规则编号及原因。",
+        "en": "Check JSON keys, array lengths, numeric tolerances and text constraints locally in DeepSeek Harness. Each failed check includes a rule number and a reason code."
       },
       "icon": "icon.svg",
       "author": "硅基工作助手",
