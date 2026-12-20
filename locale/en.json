@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Quality Loop Lite",
+    "description": "Check text length, line counts, keywords, JSON fields and numeric tolerances before delivery. Local validation returns the rules that failed."
+  }
+}

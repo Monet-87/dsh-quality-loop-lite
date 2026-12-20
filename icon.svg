@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <!-- Quality loop: a circular feedback arrow around an evidence check mark. -->
+  <path d="M25.35 25.35A10.4 10.4 0 1 1 25.97 11.32" stroke="#2B6FD6" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M28.15 13.92 25.29 10.51 28.05 8.2Z" fill="#2B6FD6" stroke="#2B6FD6" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12.8 18.6 16.6 22.4 23.4 14.6" stroke="#14A085" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
