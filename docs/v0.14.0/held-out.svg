@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 406" width="960" height="406" role="img" aria-labelledby="title description">
+<title id="title">Quality Loop · held-out results</title>
+<desc id="description">Passes out of 80, native, version 0.13 and version 0.14. Flash 36, 55, 74. K3 37, 55, 73. K3.1 Pro 65, 63, 71.</desc>
+<rect width="960" height="406" rx="18" fill="#101c31"/>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif" fill="#f4f8ff">
+<text x="36" y="45" font-size="22" font-weight="700">Quality Loop</text>
+<text x="924" y="44" font-size="16" text-anchor="end" fill="#a3bcd7" letter-spacing="1.4">HELD-OUT SET   /   40 TASKS × 2 RUNS</text>
+<path d="M36 66H924" stroke="#35435c"/>
+<text x="36" y="100" fill="#b2c4db" font-size="16">Passes per 80 trials</text>
+<rect x="360" y="88" width="23" height="10" rx="3" fill="#aabbd4"/><text x="394" y="100" font-size="17">Native</text>
+<rect x="515" y="88" width="23" height="10" rx="3" fill="#8fa7ff"/><text x="549" y="100" font-size="17">v0.13.0</text>
+<rect x="670" y="88" width="23" height="10" rx="3" fill="#47e3c3"/><text x="704" y="100" font-size="17">v0.14.0</text>
+<text x="36" y="160" font-size="20" font-weight="600">DeepSeek Flash</text>
+<rect x="238" y="130" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="130" width="270.0" height="11" rx="4" fill="#aabbd4"/><text x="909" y="141" font-size="17" font-weight="600" fill="#aabbd4" text-anchor="end">36</text>
+<rect x="238" y="149" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="149" width="412.5" height="11" rx="4" fill="#8fa7ff"/><text x="909" y="160" font-size="17" font-weight="600" fill="#8fa7ff" text-anchor="end">55</text>
+<rect x="238" y="168" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="168" width="555.0" height="11" rx="4" fill="#47e3c3"/><text x="909" y="179" font-size="17" font-weight="600" fill="#47e3c3" text-anchor="end">74</text>
+<text x="36" y="248" font-size="20" font-weight="600">Kimi K3</text>
+<rect x="238" y="218" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="218" width="277.5" height="11" rx="4" fill="#aabbd4"/><text x="909" y="229" font-size="17" font-weight="600" fill="#aabbd4" text-anchor="end">37</text>
+<rect x="238" y="237" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="237" width="412.5" height="11" rx="4" fill="#8fa7ff"/><text x="909" y="248" font-size="17" font-weight="600" fill="#8fa7ff" text-anchor="end">55</text>
+<rect x="238" y="256" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="256" width="547.5" height="11" rx="4" fill="#47e3c3"/><text x="909" y="267" font-size="17" font-weight="600" fill="#47e3c3" text-anchor="end">73</text>
+<text x="36" y="336" font-size="20" font-weight="600">Kimi K3.1 Pro</text>
+<rect x="238" y="306" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="306" width="487.5" height="11" rx="4" fill="#aabbd4"/><text x="909" y="317" font-size="17" font-weight="600" fill="#aabbd4" text-anchor="end">65</text>
+<rect x="238" y="325" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="325" width="472.5" height="11" rx="4" fill="#8fa7ff"/><text x="909" y="336" font-size="17" font-weight="600" fill="#8fa7ff" text-anchor="end">63</text>
+<rect x="238" y="344" width="600" height="11" rx="4" fill="#243650"/><rect x="238" y="344" width="532.5" height="11" rx="4" fill="#47e3c3"/><text x="909" y="355" font-size="17" font-weight="600" fill="#47e3c3" text-anchor="end">71</text>
+<text x="36" y="387" font-size="15" fill="#afc2d9">Synthetic tasks   /   10 families   /   24 of 80 trials per model solved locally in v0.14.0</text></g></svg>
