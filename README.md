@@ -2,9 +2,9 @@
 
 **简体中文** · [English](README.en.md)　｜　[安装插件](#安装插件) · [离线试用](#离线试用) · [规则参考](docs/rules.md) · [发行版](https://github.com/Monet-87/dsh-quality-loop-lite/releases/tag/v0.7.0)
 
-> **[完整版 v0.14.0 技术文档 →](docs/v0.14.0/README.md)**<br>
-> 一笔 100 元的订单，分两次退了 30 元。为什么 SQL 却算出净收 170 元？[复现这条错误](docs/v0.14.0/walkthrough.md) · [看执行架构](docs/v0.14.0/architecture.md) · [核对三款模型的复测数据](docs/v0.14.0/benchmarks.md)<br>
-> 这里提供 **Lite v0.7.0** 的源码和安装入口。完整版仅公开文档与汇总数据。
+> **[硅宝ai提效助手 · DSH 完整版已免费开源 →](https://github.com/Monet-87/dsh-quality-loop)**<br>
+> 刷新下方插件索引即可安装 v0.14.0。完整版支持本地计算、接口测试与局部纠错。此仓库继续维护 Lite v0.7.0，推荐只启用其中一个版本。WorkBuddy 技能包单独按 10 元/月分发。<br>
+> [运行 SQL 案例](https://github.com/Monet-87/dsh-quality-loop/blob/main/docs/walkthrough.md) · [架构与实现](https://github.com/Monet-87/dsh-quality-loop/blob/main/docs/architecture.md) · [模型实测](https://github.com/Monet-87/dsh-quality-loop/blob/main/docs/benchmarks.md)
 
 在 DeepSeek Harness 或 Node.js 中，用同一组规则校验模型输出。验收助手在本地检查 JSON 结构、数值偏差和文本约束，返回**失败的规则编号和原因码**。
 

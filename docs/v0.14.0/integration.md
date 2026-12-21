@@ -2,7 +2,7 @@
 
 [总览](README.md) · [SQL 案例](walkthrough.md) · [架构](architecture.md) · [接入](integration.md) · [评测](benchmarks.md) · [English](README.en.md)
 
-需要已有的 **v0.14.0 完整版**。下文中的 `runtime.mjs` 随完整版分发。只克隆此仓库时，请使用 [独立 SQL 示例](walkthrough.md) 或 [Lite 快速开始](../../README.md)。
+可以从 [完整版仓库](https://github.com/Monet-87/dsh-quality-loop) 免费获取 DSH v0.14.0 的源码和安装包。下文中的 `runtime.mjs` 随完整版分发。只克隆此仓库时，请使用 [独立 SQL 示例](walkthrough.md) 或 [Lite 快速开始](../../README.md)。
 
 | 入口 | 准备工作 | 如何核对 |
 | --- | --- | --- |

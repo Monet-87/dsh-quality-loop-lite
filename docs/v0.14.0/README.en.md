@@ -8,7 +8,7 @@
 
 ## Using this repository
 
-The root contains the [Lite v0.7.0 implementation](../../README.en.md) for DeepSeek Harness and Node.js. This directory documents the full edition for DSH and WorkBuddy. Its source and installers are distributed separately. The measurements below apply to the full edition only.
+The root contains the [Lite v0.7.0 implementation](../../README.en.md) for DeepSeek Harness and Node.js. This directory documents the full edition for DSH and WorkBuddy. The [full DSH source](https://github.com/Monet-87/dsh-quality-loop) is available under Apache-2.0. WorkBuddy is distributed separately for CNY 10/month. The measurements below apply to the full edition only.
 
 ## Execution model
 

@@ -1,14 +1,45 @@
 {
   "format": 1,
   "title": {
-    "en": "Quality Loop",
-    "zh": "验收助手"
+    "zh": "硅宝ai提效助手",
+    "en": "Silbao · Quality Loop"
   },
   "description": {
-    "zh": "DeepSeek Harness 本地验收插件索引",
-    "en": "Local output checks for DeepSeek Harness"
+    "zh": "DeepSeek Harness 免费开源插件",
+    "en": "Free and open-source tools for DeepSeek Harness"
   },
   "plugins": [
+    {
+      "name": "dsh-quality-loop",
+      "title": {
+        "zh": "硅宝ai提效助手",
+        "en": "Silbao AI Quality Assistant"
+      },
+      "description": {
+        "zh": "复算指标、验证 SQL 与代码接口，定位错误后局部修订。按任务选择本地计算或模型推理，减少重复生成和 Token 消耗。",
+        "en": "Recompute metrics, check SQL and test code interfaces. Use local computation and scoped repairs to reduce rework and token use."
+      },
+      "icon": "icon.png",
+      "author": "硅基工作助手",
+      "homepage": "https://github.com/Monet-87/dsh-quality-loop",
+      "repository": {
+        "url": "https://github.com/Monet-87/dsh-quality-loop"
+      },
+      "versions": [
+        {
+          "version": "0.14.0",
+          "publishTimestamp": 1797887028,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Monet-87/dsh-quality-loop",
+            "commit": "9ed9291915e7c623fc693a254268461a8a18f446"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    },
     {
       "name": "dsh-quality-loop-lite",
       "title": {

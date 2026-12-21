@@ -2,9 +2,8 @@
 
 [简体中文](README.md) · **English** · [Rule reference (中文)](docs/rules.md) · [Report an issue](https://github.com/Monet-87/dsh-quality-loop-lite/issues)
 
-> **[Full edition · v0.14.0 technical guide →](docs/v0.14.0/README.en.md)**<br>
-> A $100 sale, two refunds totaling $30 and a query that reports $170 net. [Trace the join](docs/v0.14.0/walkthrough.md) · [Compare three models](docs/v0.14.0/benchmarks.md)<br>
-> This repository ships Lite v0.7.0. The full edition is documented here with aggregate data only.
+> **[Silbao AI Quality Assistant · Full DSH source under Apache-2.0](https://github.com/Monet-87/dsh-quality-loop)**<br>
+> Refresh the existing index to install v0.14.0. This repository continues to ship Lite v0.7.0. Enable only one edition at a time. The WorkBuddy skill is distributed separately for CNY 10/month.
 
 Check model output against explicit constraints in DeepSeek Harness or plain JavaScript. The validator runs locally, with no third-party runtime dependencies or additional model calls.
 
